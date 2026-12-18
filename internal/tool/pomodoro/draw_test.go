@@ -137,11 +137,11 @@ func TestFooterFollowsState(t *testing.T) {
 	}
 }
 
-// A hora do sistema pode ser acertada para trás com o ciclo rodando.
+// A hora do sistema pode ser acertada para trás entre o Update e o desenho.
 func TestBarAfterTheClockGoesBack(t *testing.T) {
 	testRig := newRig(t, nil)
 	testRig.press(input.PauseToggle)
-	testRig.pass(-time.Minute)
+	testRig.clock = testRig.clock.Add(-time.Minute)
 	bar, _, _ := strings.Cut(testRig.frame(), "\n")
 	if strings.Contains(bar, barFull) || !strings.Contains(bar, barEmpty) {
 		t.Errorf("barra %q", bar)

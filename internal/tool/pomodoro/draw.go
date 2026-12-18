@@ -133,7 +133,7 @@ func (s *Session) fill(cols, rows int, styles palette) {
 
 // drawBar é o progresso do ciclo, na primeira linha.
 func (s *Session) drawBar(cols int, styles palette) {
-	// negativo se a hora do sistema recuou: falta mais que a duração do ciclo
+	// negativo se a hora recuar entre o Update e o desenho: falta mais que o total
 	done := max(int(int64(cols)*int64(s.total-s.left())/int64(s.total)), 0)
 	s.canvas.Text(0, 0, strings.Repeat(barFull, done), styles.text)
 	s.canvas.Text(done, 0, strings.Repeat(barEmpty, cols-done), styles.soft)

@@ -44,6 +44,7 @@ type Session struct {
 	deadline  time.Time
 	remaining time.Duration
 	total     time.Duration // duração do ciclo atual
+	lastSeen  time.Time     // a hora no último Update
 	// reminderAt é o "faltam X" do próximo lembrete; zero se não há.
 	reminderAt time.Duration
 	focusDone  int
@@ -124,6 +125,7 @@ func (s *Session) pause() {
 // vez: ao acordar de uma suspensão longa, o próximo conta a partir de agora.
 func (s *Session) Update() {
 	now := s.now()
+	s.followClockBack(now)
 	isDone := s.isRunning && !now.Before(s.deadline)
 	if isDone {
 		s.complete()
@@ -137,6 +139,18 @@ func (s *Session) Update() {
 	if s.ringsLeft > 0 && !now.Before(s.nextRing) {
 		s.ring()
 	}
+}
+
+// followClockBack acompanha um acerto da hora do sistema para trás: os prazos
+// recuam o mesmo tanto, para nada atrasar. Para a frente não há o que distinguir
+// de uma suspensão, e o ciclo vence.
+func (s *Session) followClockBack(now time.Time) {
+	if back := s.lastSeen.Sub(now); back > 0 {
+		s.deadline = s.deadline.Add(-back)
+		s.nextRing = s.nextRing.Add(-back)
+		s.nextAmbient = s.nextAmbient.Add(-back)
+	}
+	s.lastSeen = now
 }
 
 // complete encerra um ciclo que chegou a zero: diferente de um pulado, ele conta

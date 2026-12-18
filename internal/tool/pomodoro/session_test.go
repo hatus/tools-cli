@@ -415,3 +415,29 @@ func TestFocusSoundOff(t *testing.T) {
 		}
 	}
 }
+
+// Acertar a hora do sistema para trás não atrasa o fim do ciclo, o alarme nem o
+// som de foco.
+func TestClockSetBackKeepsTheSchedule(t *testing.T) {
+	testRig := newRig(t, config.Values{focusSoundKey: sound.White, repeatKey: 2, autoBreaksKey: true})
+	testRig.press(input.PauseToggle)
+	testRig.pass(10 * time.Minute)
+	sounds := len(testRig.noise.played)
+	testRig.pass(-time.Hour)
+	testRig.pass(sound.FocusPeriod)
+	if got := len(testRig.noise.played); got != sounds+1 {
+		t.Errorf("som de foco tocou %d vezes, esperava %d", got, sounds+1)
+	}
+	testRig.pass(15*time.Minute - sound.FocusPeriod)
+	if testRig.mode != shortBreakMode {
+		t.Fatalf("o foco não terminou no tempo: faltam %v", testRig.left())
+	}
+	testRig.pass(-time.Hour)
+	testRig.pass(sound.AlarmPeriod)
+	if got := len(testRig.player.played); got != 2 {
+		t.Errorf("o alarme tocou %d vezes, esperava 2", got)
+	}
+	if got := testRig.left(); got != 5*time.Minute-sound.AlarmPeriod {
+		t.Errorf("faltam %v na pausa", got)
+	}
+}
