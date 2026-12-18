@@ -1,0 +1,47 @@
+# Release do tools-cli. Teste local: goreleaser release --snapshot --clean
+version: 2
+
+project_name: tools-cli
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: tools
+    main: ./cmd/tools
+    binary: tools
+    env:
+      - CGO_ENABLED=0
+    goos: [darwin, linux]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+
+# Nome sem versão: o install.sh baixa releases/latest/download/tools_<os>_<arch>.tar.gz
+archives:
+  - id: tools
+    formats: [tar.gz]
+    name_template: "tools_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - README.md
+      - conf/*.yaml.example
+      - sounds/*.wav
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  disable: true
+
+# O release-please cria o release em rascunho, com as notas do CHANGELOG.md; o
+# goreleaser anexa os binários, sem tocar nas notas, e só então publica. Assim
+# releases/latest nunca aponta para um release sem binários.
+release:
+  mode: keep-existing
+  use_existing_draft: true
+  # Ao refazer um release pela mão (workflow_dispatch), troca os arquivos que um
+  # upload anterior deixou pela metade em vez de falhar com "already_exists".
+  replace_existing_artifacts: true

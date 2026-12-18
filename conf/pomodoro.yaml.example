@@ -1,0 +1,53 @@
+# Configuração do pomodoro. Copie para ~/.config/tools-cli/pomodoro.yaml (o
+# install.sh faz isso). Os valores abaixo são os padrões; o que faltar no arquivo
+# usa o padrão. Quase tudo também se muda na tela, com a tecla c.
+
+# durações, em minutos
+timer:
+  focus: 25       # 1 a 180
+  short_break: 5  # 1 a 60
+  long_break: 15  # 1 a 90
+
+# a cada quantos focos vem a pausa longa (1 a 12)
+long_break_interval: 4
+
+# o ciclo seguinte começa sozinho
+auto_start:
+  breaks: false
+  focus: false
+
+# toca no fim do ciclo
+alarm:
+  sound: bell # bell, digital, kitchen, wood ou bird
+  volume: 50  # 0 a 100; 0 desliga o som
+  repeat: 1   # quantas vezes toca (1 a 10)
+
+# toca enquanto o foco roda
+focus_sound:
+  sound: none # none, tick_fast, tick_slow, white ou brown
+  volume: 50  # 0 a 100
+
+# notificação do sistema no fim do ciclo
+notify: true
+
+# notificação antes do fim do ciclo
+reminder:
+  mode: last  # last: nos últimos N minutos; every: a cada N minutos
+  minutes: 0  # 0 a 180; 0 desliga
+
+# fundo preto enquanto o relógio roda
+dark_when_running: true
+
+# cor de fundo de cada modo: red, teal, blue, orange, purple, pink, green ou slate
+theme:
+  focus: red
+  short_break: teal
+  long_break: blue
+
+report:
+  week_start: monday # monday ou sunday
+
+# programa executado quando um ciclo chega ao fim (não quando é pulado), com os
+# argumentos <ciclo que acabou> <próximo>: focus, short_break ou long_break.
+# Caminho ou nome no PATH, sem shell; vazio desliga. Só se edita aqui.
+on_cycle_end: ""

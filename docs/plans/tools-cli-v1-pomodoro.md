@@ -2,11 +2,11 @@
 
 Projeto/raiz: `tools-cli`, em `~/Repositories/tools-cli`. Os caminhos deste plano são relativos a essa raiz, salvo os que começam por `games-cli:`, relativos a `~/Repositories/games-cli`.
 
-Base conhecida: repositório novo. No momento em que este plano foi salvo, a pasta só continha este documento, sem `git init` nem `go.mod`. A base da cópia é o `games-cli` em `origin/main`, revisão `cfaa209` (v0.5.0). O clone local pode estar em `989579b`, um commit atrás; a diferença é só `CHANGELOG.md` e `.release-please-manifest.json`, então serve igualmente para a cópia.
+Base conhecida: repositório novo. No início da implementação, o repositório já existia com 2 commits (`README.md` e este documento), sem `go.mod`. A base da cópia é o `games-cli` em `origin/main`, revisão `cfaa209` (v0.5.0). O clone local pode estar em `989579b`, um commit atrás; a diferença é só `CHANGELOG.md` e `.release-please-manifest.json`, então serve igualmente para a cópia.
 
-Completude: incompleto. As lacunas estão na seção 12, cada uma com uma recomendação. P1 a P4 bloqueiam etapas.
+Completude: P1 a P8 e P10 decididas. Só P9 segue aberta (antes do primeiro release).
 
-Aprovação: parcial. A pessoa definiu o que está marcado como **Aprovado** na seção 6. O restante foi proposto durante o planejamento e não recebeu confirmação explícita; está marcado como **Proposto**. O pedido para salvar o plano não vale como aprovação desses itens.
+Aprovação: a pessoa aprovou D1 a D11 e as respostas da seção 12.
 
 ## 1. Objetivo
 
@@ -35,7 +35,7 @@ Fatos do código que afetam a cópia:
 
 - Estrutura do repositório, dispatcher, registro e contrato das ferramentas.
 - Cópia e adaptação dos pacotes comuns listados na seção 7.
-- Ferramenta `pomodoro` com TUI, config, som e notificação do sistema.
+- Ferramenta `pomodoro`, quase um clone do pomofocus.io só na parte do relógio: TUI, diálogo de configurações, som e notificação do sistema.
 - `AGENTS.md`, README, lint, testes, CI, instalador e configuração de release, adaptados do `games-cli`.
 
 ### Excluído
@@ -46,13 +46,14 @@ Fatos do código que afetam a cópia:
 - Daemon, processo em segundo plano e `tools pomodoro status`.
 - Os pacotes `loop`, `score` e `backup` do `games-cli`.
 - Outras ferramentas além do pomodoro.
+- Do Pomofocus: tarefas, templates, conta, Todoist, Mobile Alarm, Hour Format, Small Window, ranking, visão anual e aba de detalhe do relatório.
 - Os GIFs do README e `scripts/demo/`, que não foram tratados no planejamento.
 
 Criar o repositório no GitHub, fazer push e publicar release não foram pedidos. Cada uma dessas ações precisa de autorização explícita da pessoa.
 
 ## 4. Requisitos funcionais
 
-Salvo indicação, os requisitos detalham itens propostos; confirme-os em E0.
+Os requisitos foram confirmados em E0.
 
 **Dispatcher**
 
@@ -61,11 +62,14 @@ Salvo indicação, os requisitos detalham itens propostos; confirme-os em E0.
 
 **Pomodoro**
 
-- RF3. `tools pomodoro` abre o relógio com 25 minutos de foco, 5 de pausa e 15 de pausa longa a cada 4 ciclos de foco.
-- RF4. `tools pomodoro 50 10` usa 50 minutos de foco e 10 de pausa só naquela execução, sem gravar na config.
-- RF5. `pomodoro.yaml` configura as durações, os ciclos até a pausa longa, o som e o início automático do próximo ciclo.
-- RF6. Teclas: espaço pausa e retoma, `n` pula para o próximo ciclo, `r` reinicia o ciclo atual e `q` sai.
-- RF7. No fim de cada ciclo, o programa toca um som e envia uma notificação do sistema: `osascript` no macOS e `notify-send` no Linux.
+- RF3. `tools pomodoro` abre o relógio parado, em foco, com 25 minutos de foco, 5 de pausa e 15 de pausa longa a cada 4 focos. A tela tem o fundo na cor do modo, o relógio em dígitos grandes, as abas dos 3 modos, a barra de progresso, `#N` e o texto do modo. O título do terminal mostra o tempo restante.
+- RF4. `tools pomodoro [foco [pausa [pausa_longa]]]` muda as durações só naquela execução. Argumento inválido sai com código 2.
+- RF5. `pomodoro.yaml` e um diálogo na tela (`c`) configuram durações, intervalo da pausa longa, início automático (pausas e foco, separados), alarme (som, volume, repetições), som de foco (som e volume), notificação, lembrete (nos últimos N min ou a cada N), fundo escuro ao rodar, cor de cada modo, início da semana e, só no arquivo, `on_cycle_end`. Duração salva no diálogo vale no ciclo atual só se ele estiver parado e intocado; senão, no próximo.
+- RF6. Teclas: espaço inicia e pausa; `1`, `2`, `3` trocam de modo; `n` pula; `r` reinicia; `c` abre as configurações; `e` abre o relatório; `q` sai. O rodapé mostra as do estado atual. Com o relógio rodando, trocar, pular, reiniciar e sair pedem confirmação, e o relógio continua contando. Um foco pulado conta para a pausa longa.
+- RF7. No fim de cada ciclo, o programa toca o alarme escolhido, repetido conforme a config, envia uma notificação do sistema (`osascript` no macOS, `notify-send` no Linux) e executa `on_cycle_end`, sem shell, com os argumentos `<acabou> <próximo>`. Pular não faz nada disso.
+- RF7a. Rodando, o fundo é preto (`dark_when_running`); parado, é a cor do modo (`red`, `teal`, `blue`, `orange`, `purple`, `pink`, `green`, `slate`; padrões `red`, `teal`, `blue`). Com o diálogo aberto aparece a cor em edição.
+- RF7b. O lembrete só notifica e não depende de `notify`: `reminder.minutes` em 0 o desliga. O som de foco (`tick_fast`, `tick_slow`, `white`, `brown`) toca só com o foco rodando.
+- RF7c. Cada foco que chega a zero (pulado ou reiniciado não) é acrescentado a `pomodoro-history.jsonl` no diretório de dados, com a hora do prazo. `tools pomodoro report [week|month]` e a tecla `e` mostram horas focadas, dias com foco, sequência de dias, hoje e o período dia a dia.
 - RF8. Perder o foco do terminal não pausa o relógio. O uso normal é deixá-lo em outra janela.
 - RF9. O tempo restante continua contando enquanto a máquina está suspensa.
 - RF10. O relógio roda em primeiro plano: fechar o terminal encerra o pomodoro.
@@ -77,7 +81,7 @@ Salvo indicação, os requisitos detalham itens propostos; confirme-os em E0.
   - uma só goroutine no laço da tela;
   - `Fini()` garantido e sinais tratados;
   - avisos no stderr só depois de fechar a tela;
-  - cada ferramenta grava apenas o próprio `<ferramenta>.yaml`, e só as chaves mudadas;
+  - cada ferramenta grava apenas os próprios arquivos: o `<ferramenta>.yaml`, por `SaveConfig` e só com as chaves mudadas, e os dados dela sob `DataDir`;
   - os `.example` nunca são lidos em execução;
   - nada de registro por `init()`.
 - RNF3. Convenções de código iguais às do `games-cli:AGENTS.md`: identificadores em inglês; comentários, commits e textos para a pessoa em pt-BR; `golangci-lint run` sem erros.
@@ -92,7 +96,7 @@ Salvo indicação, os requisitos detalham itens propostos; confirme-os em E0.
 - **D2.** "Compartilhamento de código" significa entre as ferramentas do `tools-cli`, não entre ele e o `games-cli`.
 - **D3.** A primeira ferramenta é um relógio de pomodoro.
 
-### Propostas, sem confirmação explícita
+### Aprovadas em E0
 
 - **D4.** Todo o código comum fica em `internal/`, e o do `games-cli` é copiado. Alternativa rejeitada: um terceiro módulo, que traria versionamento e release extra para pouco código.
 - **D5.** O binário se chama `tools`.
@@ -305,19 +309,19 @@ O último exige um repositório git. Se ele ainda não existir, peça autorizaç
 - **Hora real.** Um ajuste manual do relógio do sistema muda o tempo restante. É o custo de contar o tempo de suspensão.
 - **Divergência dos repositórios.** Uma correção nos pacotes copiados precisa ser levada à mão de um para o outro. Reavaliar uma biblioteca comum só se isso se tornar frequente.
 
-## 12. Decisões pendentes
+## 12. Decisões
 
-As recomendações são sugestões, não decisões.
+A coluna "Recomendação" guarda a sugestão original; a coluna "Situação" diz o que vale.
 
 | Id | Questão | Situação | Impacto e etapas | Recomendação |
 |---|---|---|---|---|
-| P1 | Quem abre e fecha a tela, já que `Run` não a recebe? | NÃO INFORMADO | Bloqueia E2. Define onde ficam `Fini()`, sinais e avisos. | `Env` oferece uma função, implementada no dispatcher a partir do `onScreen`, que abre a tela, executa a ação e fecha. A ferramenta a chama quando precisa. |
-| P2 | Caminho do módulo Go | NÃO INFORMADO | Bloqueia E1: está em todas as importações e no `install.sh`. | `github.com/hatus/tools-cli` |
-| P3 | Diretórios, variáveis de ambiente e arquivo de config comum | NÃO INFORMADO | Bloqueia E1: `config`, `xdg` e `sound`. | `~/.config/tools-cli`, `~/.local/share/tools-cli`, `TOOLS_CLI_CONF` e `TOOLS_CLI_SOUNDS`. Sem arquivo comum na v1, pois ainda não há chave comum. |
-| P4 | `tools` sem argumentos abre um menu? Existem `tools list` e `tools size`? | NÃO INFORMADO | Bloqueia E2. | Menu e `list`, como no `games`; sem `size` na v1. |
-| P5 | Histórico de pomodoros ("6 hoje") | Perguntado à pessoa, sem resposta | E3. Com histórico, entram SQLite, migração e backup. | Fora da v1. Dá para somar depois com um campo novo em `Env`. O contador vale só enquanto a ferramenta está aberta. |
-| P6 | Nomes das chaves e limites dos valores em `pomodoro.yaml`; validação dos argumentos; padrão do início automático | NÃO INFORMADO | E3. | Definir em E3 e mostrar à pessoa. |
-| P7 | Se a máquina acorda depois do fim do ciclo, o próximo começa de quando? | NÃO INFORMADO | E3. | Encerrar só o ciclo vencido e contar o próximo a partir do momento em que acordou. |
-| P8 | Qual som toca no fim do ciclo? Há um diálogo de configurações na tela? | NÃO INFORMADO | E4. | Um som novo gerado por `scripts/sounds`. Sem diálogo na v1: a config é editada no arquivo. Nesse caso, não copiar `settings.go` agora. |
-| P9 | Versão inicial no manifest do release-please | NÃO INFORMADO | E5. | Decidir antes do primeiro release. |
-| P10 | Licença | NÃO INFORMADO | E5. O goreleaser inclui o `LICENSE` no pacote. | A mesma do `games-cli`. |
+| P1 | Quem abre e fecha a tela, já que `Run` não a recebe? | Aceita a recomendação | Bloqueia E2. Define onde ficam `Fini()`, sinais e avisos. | `Env` oferece uma função, implementada no dispatcher a partir do `onScreen`, que abre a tela, executa a ação e fecha. A ferramenta a chama quando precisa. |
+| P2 | Caminho do módulo Go | Aceita a recomendação | Bloqueia E1: está em todas as importações e no `install.sh`. | `github.com/hatus/tools-cli` |
+| P3 | Diretórios, variáveis de ambiente e arquivo de config comum | Aceita a recomendação | Bloqueia E1: `config`, `xdg` e `sound`. | `~/.config/tools-cli`, `~/.local/share/tools-cli`, `TOOLS_CLI_CONF` e `TOOLS_CLI_SOUNDS`. Sem arquivo comum na v1, pois ainda não há chave comum. |
+| P4 | `tools` sem argumentos abre um menu? Existem `tools list` e `tools size`? | Aceita a recomendação | Bloqueia E2. | Menu e `list`, como no `games`; sem `size` na v1. |
+| P5 | Histórico de pomodoros ("6 hoje") | Há histórico, em um arquivo JSON por linha, sem SQLite | E3. Com histórico, entram SQLite, migração e backup. | Fora da v1. Dá para somar depois com um campo novo em `Env`. O contador vale só enquanto a ferramenta está aberta. |
+| P6 | Nomes das chaves e limites dos valores em `pomodoro.yaml`; validação dos argumentos; padrão do início automático | Chaves: `timer.focus`, `timer.short_break`, `timer.long_break`, `long_break_interval`, `auto_start.breaks`, `auto_start.focus`, `alarm.sound` (`bell`, `digital`, `kitchen`, `wood`, `bird`), `alarm.volume`, `alarm.repeat`, `notify`. Início automático desligado | E3. | Definir em E3 e mostrar à pessoa. |
+| P7 | Se a máquina acorda depois do fim do ciclo, o próximo começa de quando? | Aceita a recomendação | E3. | Encerrar só o ciclo vencido e contar o próximo a partir do momento em que acordou. |
+| P8 | Qual som toca no fim do ciclo? Há um diálogo de configurações na tela? | Diálogo na tela (`settings.go` é copiado) e cinco alarmes, com volume e repetições | E4. | Um som novo gerado por `scripts/sounds`. Sem diálogo na v1: a config é editada no arquivo. Nesse caso, não copiar `settings.go` agora. |
+| P9 | Versão inicial no manifest do release-please | Aberta. O manifest está com `0.0.0` provisório; rever antes do primeiro release | E5. | Decidir antes do primeiro release. |
+| P10 | Licença | Aceita a recomendação | E5. O goreleaser inclui o `LICENSE` no pacote. | A mesma do `games-cli`. |
