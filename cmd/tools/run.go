@@ -1,17 +1,14 @@
 package main
 
 import (
-	"context"
-
 	"github.com/gdamore/tcell/v3"
-	"github.com/hatus/cli-kit/canvas"
+	"github.com/hatus/cli-kit/tui"
 	"github.com/hatus/cli-kit/xdg"
 
 	"github.com/hatus/tools-cli/internal/config"
 	"github.com/hatus/tools-cli/internal/input"
 	"github.com/hatus/tools-cli/internal/sound"
 	"github.com/hatus/tools-cli/internal/tool"
-	"github.com/hatus/tools-cli/internal/ui"
 )
 
 // runTool monta o Env da ferramenta, executa e escreve os avisos que sobraram.
@@ -35,15 +32,16 @@ func (a *app) menu() int {
 	if len(a.tools) == 0 {
 		return a.fail(1, "nenhuma ferramenta encontrada")
 	}
-	items := make([]ui.Item, len(a.tools))
+	items := make([]tui.Item, len(a.tools))
 	for i, entry := range a.tools {
-		items[i] = ui.Item{Label: entry.Name, Detail: entry.Description}
+		items[i] = tui.Item{Label: entry.Name, Detail: entry.Description}
 	}
 	selected := 0
 	for {
 		var isChosen bool
 		code := a.onScreen(func(screen tcell.Screen) {
-			selected, isChosen = choose(a.ctx, screen, items, selected)
+			menu := tui.Menu{Title: "tools", Verb: "abre", Items: items, Selected: selected}
+			selected, isChosen = tui.Choose(a.ctx, screen, menu, input.Translate)
 		})
 		if code != 0 || !isChosen {
 			return code
@@ -84,36 +82,4 @@ func (a *app) flushWarnings() {
 		a.say("%s", text)
 	}
 	a.warnings = nil
-}
-
-// choose mostra o menu e devolve o item escolhido; false se a pessoa desistiu
-// (q, Ctrl+C, Esc), o terminal sumiu ou ctx foi cancelado.
-func choose(ctx context.Context, screen tcell.Screen, items []ui.Item, selected int) (int, bool) {
-	target := canvas.New(screen)
-	for {
-		target.Clear()
-		ui.Menu(target, "tools", items, selected)
-		screen.Show()
-		select {
-		case <-ctx.Done():
-			return selected, false
-		case event := <-screen.EventQ():
-			if _, ok := event.(*tcell.EventResize); ok {
-				screen.Sync()
-				continue
-			}
-			translated, ok := input.Translate(event)
-			if !ok {
-				continue
-			}
-			var choice ui.Choice
-			selected, choice = ui.MenuKey(translated, selected, len(items))
-			switch choice {
-			case ui.Chosen:
-				return selected, true
-			case ui.Cancelled:
-				return selected, false
-			}
-		}
-	}
 }
