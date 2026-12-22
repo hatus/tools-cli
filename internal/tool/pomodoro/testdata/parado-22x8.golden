@@ -1,0 +1,19 @@
+──────────────────────
+  Foco  Curta  Longa  
+        25:00         
+       INICIAR        
+          #1          
+    Hora de focar!    
+                      
+   c config · q sai   
+--- estilos
+......................
+aaaaaaa..............a
+aaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaa..aaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaa
+aaa................aaa
+. fg=silver bg=black attr=8
+a fg=silver bg=black attr=1

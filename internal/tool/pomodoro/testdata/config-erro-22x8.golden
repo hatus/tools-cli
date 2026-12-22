@@ -1,0 +1,23 @@
+╭── Configurações ───╮
+│▸ Foco (min) ‹  26 ›│
+│  Curta      ‹   5 ›│
+│  Longa      ‹  15 ›▼
+│Não salvou: disco   │
+│cheio.              │
+│Enter ok  Esc/q sai │
+╰────────────────────╯
+--- estilos
+...aaaaaaaaaaaaaaa....
+.bbbbbbbbbbbbbbbbbbbb.
+.cccccccccccccccccccc.
+.cccccccccccccccccccca
+.dddddddddddddddddccc.
+.ddddddcccccccccccccc.
+.aaaaaceeccaaaaaceeec.
+......................
+. fg=#8A8A8A bg=black attr=0
+a fg=#FFD700 bg=black attr=1
+b fg=black bg=#87D787 attr=1
+c fg=silver bg=black attr=0
+d fg=#D75F5F bg=black attr=1
+e fg=#808080 bg=black attr=0

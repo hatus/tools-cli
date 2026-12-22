@@ -7,6 +7,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/gdamore/tcell/v3"
+	"github.com/gdamore/tcell/v3/vt"
+
 	"github.com/hatus/tools-cli/internal/canvas"
 	"github.com/hatus/tools-cli/internal/config"
 	"github.com/hatus/tools-cli/internal/input"
@@ -37,6 +40,8 @@ type rig struct {
 	warnings []string
 	titles   []string
 	saveErr  error
+	term     vt.MockTerm
+	screen   tcell.Screen
 }
 
 func defaults(changes config.Values) config.Values {
@@ -52,8 +57,8 @@ func newRig(t *testing.T, changes config.Values) *rig {
 
 func newSizedRig(t *testing.T, changes config.Values, cols, rows int) *rig {
 	t.Helper()
-	_, screen := screentest.New(t, cols, rows)
-	testRig := &rig{t: t, clock: time.Date(2027, 1, 1, 9, 0, 0, 0, time.UTC), player: &fakePlayer{}, noise: &fakePlayer{}}
+	term, screen := screentest.New(t, cols, rows)
+	testRig := &rig{t: t, clock: time.Date(2027, 1, 1, 9, 0, 0, 0, time.UTC), player: &fakePlayer{}, noise: &fakePlayer{}, term: term, screen: screen}
 	testRig.Session = newSession(options{
 		canvas: canvas.New(screen), config: defaults(changes),
 		now:     func() time.Time { return testRig.clock },
