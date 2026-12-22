@@ -3,15 +3,16 @@ package pomodoro
 import (
 	"maps"
 
+	"github.com/hatus/cli-kit/tui"
+
 	"github.com/hatus/tools-cli/internal/config"
 	"github.com/hatus/tools-cli/internal/input"
-	"github.com/hatus/tools-cli/internal/ui"
 )
 
 const readOnly = "Sem onde gravar a configuração."
 
 // settingRows são as linhas do diálogo, na ordem. Tipo e limites vêm de Schema().
-var settingRows = []ui.SettingRow{
+var settingRows = []tui.SettingRow{
 	{Key: focusKey, Label: "Foco (min)", Short: "Foco", Hint: "Duração do foco."},
 	{Key: shortBreakKey, Label: "Pausa curta (min)", Short: "Curta", Hint: "Duração da pausa curta."},
 	{Key: longBreakKey, Label: "Pausa longa (min)", Short: "Longa", Hint: "Duração da pausa longa."},
@@ -33,9 +34,9 @@ var settingRows = []ui.SettingRow{
 	{Key: weekStartKey, Label: "Início da semana", Short: "Semana", Hint: "Primeiro dia no relatório."},
 }
 
-// settingsDialog é o diálogo do pomodoro sobre o ui.Settings.
+// settingsDialog é o diálogo do pomodoro sobre o tui.Settings.
 type settingsDialog struct {
-	ui.Settings
+	tui.Settings
 	initial map[string]any
 }
 
@@ -45,9 +46,9 @@ func newSettingsDialog(cfg config.Values) *settingsDialog {
 		field := schemaField(row.Key)
 		switch field.Kind {
 		case config.Int:
-			row.Kind, row.Min, row.Max = ui.RangeKind, field.Min, field.Max
+			row.Kind, row.Min, row.Max = tui.RangeKind, field.Min, field.Max
 		case config.String:
-			row.Kind, row.Options = ui.ChoiceKind, choices(row.Key)
+			row.Kind, row.Options = tui.ChoiceKind, choices(row.Key)
 		}
 		dialog.Rows = append(dialog.Rows, row)
 	}
@@ -64,7 +65,7 @@ func (d *settingsDialog) changes() config.Values {
 }
 
 func (s *Session) openSettings() {
-	if !ui.SettingsFits(s.canvas) {
+	if !tui.SettingsFits(s.canvas) {
 		return
 	}
 	s.dialog = newSettingsDialog(s.config)
@@ -77,13 +78,13 @@ func (s *Session) openSettings() {
 // settingsEvent trata uma tecla com o diálogo de configurações aberto.
 func (s *Session) settingsEvent(event input.Event) {
 	// escondido (terminal pequeno demais), só dá para fechar
-	if !ui.SettingsFits(s.canvas) && event.Kind != input.Esc && event.Kind != input.Quit {
+	if !tui.SettingsFits(s.canvas) && event.Kind != input.Esc && event.Kind != input.Quit {
 		return
 	}
 	switch s.dialog.Key(event) {
-	case ui.SettingsCancel:
+	case tui.SettingsCancel:
 		s.closeModal()
-	case ui.SettingsSave:
+	case tui.SettingsSave:
 		s.saveSettings()
 	}
 }

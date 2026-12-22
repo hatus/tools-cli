@@ -6,8 +6,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/hatus/cli-kit/tui"
+
 	"github.com/hatus/tools-cli/internal/input"
-	"github.com/hatus/tools-cli/internal/ui"
 )
 
 const (
@@ -52,7 +53,7 @@ func (s *Session) reportEvent(event input.Event) {
 // drawReport desenha os totais e o gráfico do período sobre o fundo do modo.
 func (s *Session) drawReport(cols, rows int) {
 	if cols < reportCols || rows < reportRows {
-		ui.TooSmall(s.canvas, reportCols, reportRows, ui.Hint{Key: "Esc", Label: "volta"})
+		tui.TooSmall(s.canvas, reportCols, reportRows, tui.Hint{Key: "Esc", Label: "volta"})
 		return
 	}
 	styles := s.palette()

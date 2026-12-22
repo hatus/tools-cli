@@ -8,8 +8,7 @@ import (
 
 	"github.com/gdamore/tcell/v3"
 	"github.com/gdamore/tcell/v3/color"
-
-	"github.com/hatus/tools-cli/internal/ui"
+	"github.com/hatus/cli-kit/tui"
 )
 
 const (
@@ -67,7 +66,7 @@ func (s *Session) Draw() {
 	s.updateTitle()
 	cols, rows := s.canvas.Size()
 	if cols < minCols || rows < minRows {
-		ui.TooSmall(s.canvas, minCols, minRows)
+		tui.TooSmall(s.canvas, minCols, minRows)
 		return
 	}
 	if s.modal == reportModal {
@@ -77,7 +76,7 @@ func (s *Session) Draw() {
 	s.drawClock(cols, rows)
 	switch s.modal {
 	case confirmModal:
-		ui.ConfirmBox(s.canvas, confirmTitles[s.pending.kind], confirmWarning)
+		confirmBox(s.canvas, confirmTitles[s.pending.kind], confirmWarning)
 	case settingsModal:
 		s.drawSettings()
 	}
@@ -201,10 +200,10 @@ func (s *Session) center(y int, text string, style tcell.Style) {
 
 // drawSettings desenha o diálogo de configurações, ou o aviso se ele não couber.
 func (s *Session) drawSettings() {
-	if ui.SettingsFits(s.canvas) {
-		ui.SettingsBox(s.canvas, &s.dialog.Settings)
+	if tui.SettingsFits(s.canvas) {
+		tui.SettingsBox(s.canvas, &s.dialog.Settings)
 		return
 	}
-	cols, rows := ui.SettingsNeed()
-	ui.TooSmall(s.canvas, cols, rows, ui.Hint{Key: "Esc", Label: "volta"})
+	cols, rows := tui.SettingsNeed()
+	tui.TooSmall(s.canvas, cols, rows, tui.Hint{Key: "Esc", Label: "volta"})
 }

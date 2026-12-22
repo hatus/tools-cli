@@ -8,9 +8,8 @@ Everyday terminal tools (`tools pomodoro`, …) in Go, shipped as one static bin
 (`tools`) for macOS and Linux, amd64 and arm64, no CGO. `install.sh` downloads the
 release and installs it at `~/.local/bin/tools`. The terminal layer is
 `tcell/v3`; config is YAML (`go.yaml.in/yaml/v3`). The CLI uses only the standard
-library, no cobra. `internal/config`, `internal/snapshot`, `internal/sound` and
-`internal/ui` started as copies of `games-cli`; a fix there has to be carried
-over by hand.
+library, no cobra. `internal/config`, `internal/snapshot` and `internal/sound`
+started as copies of `games-cli`; a fix there has to be carried over by hand.
 
 Commit messages (Conventional Commits), code comments, README and user-facing
 texts are in Portuguese (Brazilian). Commit only when the user asks.
@@ -37,7 +36,8 @@ texts are in Portuguese (Brazilian). Commit only when the user asks.
   string, and their absence never stops the tool.
 
 `cli-kit` (`github.com/hatus/cli-kit`) provides `canvas`, `screentest`, `xdg`,
-`runloop` and the base of `input`; a fix in them is made there. `go.mod` pins the
+`runloop`, `tui` (dialog, menu, settings, footer hints) and the base of `input`;
+a fix in them is made there. `go.mod` pins the
 version. `scripts/test-install.sh` builds with `GOWORK=off`; to try it against a
 local `cli-kit`, set `GOWORK` to your `go.work` file.
 
@@ -92,9 +92,8 @@ already does.
 |---|---|
 | `cmd/tools/` | dispatcher (`main.go`), screen, menu and `Env` (`run.go`), `registry.go` |
 | `internal/tool/` | `Tool` and `Env`, the contract; the event loop is `cli-kit/runloop` |
-| `internal/tool/pomodoro/` | `rules.go`, `session.go`, `events.go`, `modal.go`, `settings.go`, `schema.go`, `args.go`, `draw.go`, `theme.go`, `digits.go`, `ambient.go`, `launch.go`, `notify.go`, `history.go`, `report.go`, `report_command.go`, `report_view.go` |
+| `internal/tool/pomodoro/` | `rules.go`, `session.go`, `events.go`, `modal.go`, `confirm.go`, `settings.go`, `schema.go`, `args.go`, `draw.go`, `theme.go`, `digits.go`, `ambient.go`, `launch.go`, `notify.go`, `history.go`, `report.go`, `report_command.go`, `report_view.go` |
 | `internal/input/` | tcell events → typed events: aliases of `cli-kit/input` with its default keys |
-| `internal/ui/` | boxes, confirmation, "terminal pequeno", menu, settings dialog |
 | `internal/config/` | schema, defaults → `<tool>.yaml`, validation; `save.go` edits keeping comments |
 | `internal/sound/` | alarms and focus sounds: system player, terminal bell as alarm fallback |
 | `internal/snapshot/` | screen captures (text and style) for tests, stored in `testdata/*.golden`; `UPDATE_SNAPSHOTS=1 go test ./...` rewrites them, only when the change on screen is intended |
