@@ -6,8 +6,9 @@ import (
 	"time"
 
 	"github.com/gdamore/tcell/v3"
+	"github.com/hatus/cli-kit/canvas"
+	"github.com/hatus/cli-kit/runloop"
 
-	"github.com/hatus/tools-cli/internal/canvas"
 	"github.com/hatus/tools-cli/internal/input"
 	"github.com/hatus/tools-cli/internal/sound"
 	"github.com/hatus/tools-cli/internal/tool"
@@ -59,6 +60,6 @@ func run(ctx context.Context, env tool.Env, args []string) int {
 			warn: env.Warn, setTitle: screen.SetTitle,
 			history: loadHistory(env.DataDir, env.Warn),
 		})
-		tool.Run(ctx, screen, session, input.Translate)
+		runloop.Run(ctx, screen, session, input.Translate)
 	})
 }

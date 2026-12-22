@@ -9,11 +9,11 @@ import (
 
 	"github.com/gdamore/tcell/v3"
 	"github.com/gdamore/tcell/v3/vt"
+	"github.com/hatus/cli-kit/canvas"
+	"github.com/hatus/cli-kit/screentest"
 
-	"github.com/hatus/tools-cli/internal/canvas"
 	"github.com/hatus/tools-cli/internal/config"
 	"github.com/hatus/tools-cli/internal/input"
-	"github.com/hatus/tools-cli/internal/screentest"
 	"github.com/hatus/tools-cli/internal/sound"
 )
 

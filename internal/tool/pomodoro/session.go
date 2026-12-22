@@ -4,7 +4,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/hatus/tools-cli/internal/canvas"
+	"github.com/hatus/cli-kit/canvas"
+
 	"github.com/hatus/tools-cli/internal/config"
 	"github.com/hatus/tools-cli/internal/sound"
 )

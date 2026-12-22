@@ -6,9 +6,10 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/hatus/tools-cli/internal/canvas"
+	"github.com/hatus/cli-kit/canvas"
+	"github.com/hatus/cli-kit/screentest"
+
 	"github.com/hatus/tools-cli/internal/input"
-	"github.com/hatus/tools-cli/internal/screentest"
 )
 
 func newCanvas(t *testing.T, cols, rows int) canvas.Canvas {

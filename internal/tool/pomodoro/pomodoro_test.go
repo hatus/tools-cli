@@ -5,9 +5,9 @@ import (
 	"testing"
 
 	"github.com/gdamore/tcell/v3"
+	"github.com/hatus/cli-kit/screentest"
 
 	"github.com/hatus/tools-cli/internal/config"
-	"github.com/hatus/tools-cli/internal/screentest"
 	"github.com/hatus/tools-cli/internal/tool"
 )
 
