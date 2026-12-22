@@ -1,9 +1,13 @@
 package sound
 
-import "time"
+import (
+	"time"
+
+	kit "github.com/hatus/cli-kit/sound"
+)
 
 // Effect é o nome de um som: o arquivo <Effect>.wav.
-type Effect string
+type Effect = kit.Effect
 
 // AlarmPeriod é o intervalo entre as repetições de um alarme. Cada .wav de alarme
 // é mais curto que isto, para uma repetição não tocar por cima da outra.
