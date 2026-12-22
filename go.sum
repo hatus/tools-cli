@@ -6,8 +6,8 @@ github.com/gdamore/encoding v1.0.1 h1:YzKZckdBL6jVt2Gc+5p82qhrGiqMdG/eNs6Wy0u3Uh
 github.com/gdamore/encoding v1.0.1/go.mod h1:0Z0cMFinngz9kS1QfMjCP8TY7em3bZYeeklsSDPivEo=
 github.com/gdamore/tcell/v3 v3.6.0 h1:jW20qS6Tm38KVDqLHq9KWSvyjNl00FbhbD8rIAnHBws=
 github.com/gdamore/tcell/v3 v3.6.0/go.mod h1:CBZxkl2T+XxEyuBfOh4zaahqm27dngvhfBfCCZxJsgc=
-github.com/hatus/cli-kit v0.1.1-0.20261222143731-5c9da202316e h1:5x8InwFp50K6TGflBYCit6tKYtYHV4Yie/2Mhq1+NAo=
-github.com/hatus/cli-kit v0.1.1-0.20261222143731-5c9da202316e/go.mod h1:mh6TY7LG6chWqmRRKpHQnuRjDyHjGPQc8kD842Ogxa0=
+github.com/hatus/cli-kit v0.2.0 h1:miiuzmQ22VgXLICApWOSCZWJOE6t16+QPo1/0DM3a0o=
+github.com/hatus/cli-kit v0.2.0/go.mod h1:mh6TY7LG6chWqmRRKpHQnuRjDyHjGPQc8kD842Ogxa0=
 github.com/lucasb-eyer/go-colorful v1.4.1 h1:1EO+WB73+EH8EVbzlrG3KLAfEypQWVHIBqlTf+2hNss=
 github.com/lucasb-eyer/go-colorful v1.4.1/go.mod h1:R4dSotOR9KMtayYi1e77YzuveK+i7ruzyGqttikkLy0=
 github.com/yuin/goldmark v1.4.13/go.mod h1:6yULJ656Px+3vBD8DxQVa3kxgyrAnzto9xy5taEt/CY=
