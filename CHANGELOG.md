@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/hatus/tools-cli/compare/v0.1.0...v0.1.1) (2026-12-22)
+
+
+### Correções
+
+* **deps:** sobe o Go para 1.27.5 por causa da GO-2026-7038 ([#12](https://github.com/hatus/tools-cli/issues/12)) ([2f183d6](https://github.com/hatus/tools-cli/commit/2f183d60c2545c85a13603962b7d4392847ec6c2))
+
 ## 0.1.0 (2026-12-21)
 
 
