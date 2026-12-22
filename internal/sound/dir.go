@@ -4,7 +4,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/hatus/tools-cli/internal/xdg"
+	"github.com/hatus/cli-kit/xdg"
 )
 
 // Dir é TOOLS_CLI_SOUNDS, senão a pasta sounds no diretório de dados do XDG,
@@ -13,5 +13,5 @@ func Dir() string {
 	if dir := os.Getenv("TOOLS_CLI_SOUNDS"); dir != "" {
 		return dir
 	}
-	return filepath.Join(xdg.DataDir(), "sounds")
+	return filepath.Join(xdg.DataDir("tools-cli"), "sounds")
 }

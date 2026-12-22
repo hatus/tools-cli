@@ -4,14 +4,14 @@ import (
 	"context"
 
 	"github.com/gdamore/tcell/v3"
+	"github.com/hatus/cli-kit/canvas"
+	"github.com/hatus/cli-kit/xdg"
 
-	"github.com/hatus/tools-cli/internal/canvas"
 	"github.com/hatus/tools-cli/internal/config"
 	"github.com/hatus/tools-cli/internal/input"
 	"github.com/hatus/tools-cli/internal/sound"
 	"github.com/hatus/tools-cli/internal/tool"
 	"github.com/hatus/tools-cli/internal/ui"
-	"github.com/hatus/tools-cli/internal/xdg"
 )
 
 // runTool monta o Env da ferramenta, executa e escreve os avisos que sobraram.
@@ -22,7 +22,7 @@ func (a *app) runTool(selected tool.Tool, args []string) int {
 	return selected.Run(a.ctx, tool.Env{
 		Stdin: a.stdin, Stdout: a, Stderr: a.stderr,
 		Config: cfg, Warn: a.warn, SoundDir: sound.Dir(), OnScreen: a.onScreen,
-		DataDir: xdg.DataDir(),
+		DataDir: xdg.DataDir("tools-cli"),
 		SaveConfig: func(changes config.Values) error {
 			return config.Save(config.Dir(), selected.Name, selected.Schema, changes)
 		},
