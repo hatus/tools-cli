@@ -1,0 +1,20 @@
+──────────────────────
+  Foco  Curta  Longa  
+        25:00         
+       INICIAR        
+          #1          
+    Hora de focar!    
+                      
+   c config · q sai   
+--- estilos
+......................
+abbbbbb..............a
+aaaaaaaaaaaaaaaaaaaaaa
+aaaaabbbbbbbbbbbaaaaaa
+aaaaaaaaaa..aaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaa
+aaa................aaa
+. fg=#D7AFAF bg=#D75F5F attr=0
+a fg=white bg=#D75F5F attr=1
+b fg=#D75F5F bg=white attr=1

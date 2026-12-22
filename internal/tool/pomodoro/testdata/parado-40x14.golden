@@ -1,0 +1,32 @@
+────────────────────────────────────────
+   Pomodoro  Pausa curta  Pausa longa   
+                                        
+   ██████  ██████      ██████  ██████   
+       ██  ██      ██  ██  ██  ██  ██   
+   ██████  ██████      ██  ██  ██  ██   
+   ██          ██  ██  ██  ██  ██  ██   
+   ██████  ██████      ██████  ██████   
+                                        
+                INICIAR                 
+                                        
+                   #1                   
+             Hora de focar!             
+            c config · q sai            
+--- estilos
+........................................
+aabbbbbbbbbb..........................aa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaabbbbbbbbbbbaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaa..aaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaa................aaaaaaaaaaaa
+. fg=#D7AFAF bg=#D75F5F attr=0
+a fg=white bg=#D75F5F attr=1
+b fg=#D75F5F bg=white attr=1

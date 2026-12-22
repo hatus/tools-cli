@@ -1,0 +1,34 @@
+╭─────────── Configurações ────────────╮
+│ ▸ Foco (min)         ◂━─────  25 ▸   │
+│   Pausa curta (min)  ◂━─────   5 ▸   │
+│   Pausa longa (min)  ◂━─────  15 ▸   │
+│   Focos até a longa  ◂━─────   4 ▸   │
+│   Inicia pausas      [ ]             │
+│   Inicia focos       [ ]             │
+│   Alarme             ‹ bell ›        │
+│   Volume (%)         ◂━━━───  50 ▸   │
+│   Repetições         ◂──────   1 ▸   │
+│   Som de foco        ‹ none ›        │
+│   Volume do foco (%) ◂━━━───  50 ▸   ▼
+│ Enter salvar   Esc/q cancelar        │
+╰──────────────────────────────────────╯
+--- estilos
+............aaaaaaaaaaaaaaa.............
+.bccccccccccccccccccccccccccccccccccbbb.
+.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.
+.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.
+.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.
+.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.
+.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.
+.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.
+.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.
+.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.
+.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.
+.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba
+.baaaaabddddddbbbaaaaabddddddddbbbbbbbb.
+........................................
+. fg=#8A8A8A bg=black attr=0
+a fg=#FFD700 bg=black attr=1
+b fg=silver bg=black attr=0
+c fg=black bg=#87D787 attr=1
+d fg=#808080 bg=black attr=0

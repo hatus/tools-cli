@@ -1,0 +1,21 @@
+─╭─── Reiniciar? ───╮─
+ │    O ciclo em    │ 
+ │  andamento será  │ 
+ │     perdido.     │ 
+ │                  │ 
+ │    Enter  Sim    │ 
+ │    Esc    Não    │ 
+ ╰──────────────────╯ 
+--- estilos
+.....aaaaaaaaaaaa.....
+b.cccccccccccccccccc.b
+b.cccccccccccccccccc.b
+b.cccccccccccccccccc.b
+b.cccccccccccccccccc.b
+b.ccccaaaaaccccccccc.b
+b.ccccaaaccccccccccc.b
+b....................b
+. fg=#8A8A8A bg=black attr=0
+a fg=#FFD700 bg=black attr=1
+b fg=white bg=black attr=1
+c fg=silver bg=black attr=0

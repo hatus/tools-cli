@@ -1,0 +1,34 @@
+━───────────────────────────────────────
+   Pomodoro  Pausa curta  Pausa longa   
+                                        
+ ╭──────────── Reiniciar? ────────────╮ 
+ │                                    │ 
+ │ O ciclo em andamento será perdido. │ 
+ │                                    │ 
+ │             Enter  Sim             │ 
+ │             Esc    Não             │ 
+ │                                    │ 
+ ╰────────────────────────────────────╯ 
+                   #1                   
+             Hora de focar!             
+     space · n pula · c · e · q sai     
+--- estilos
+.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+..bbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaa..
+........................................
+.aaaaaaaaaaaaaccccccccccccaaaaaaaaaaaaa.
+.adddddddddddddddddddddddddddddddddddda.
+.adddddddddddddddddddddddddddddddddddda.
+.adddddddddddddddddddddddddddddddddddda.
+.adddddddddddddcccccdddddddddddddddddda.
+.adddddddddddddcccdddddddddddddddddddda.
+.adddddddddddddddddddddddddddddddddddda.
+.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.
+...................aa...................
+........................................
+.....aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.....
+. fg=white bg=black attr=1
+a fg=#8A8A8A bg=black attr=0
+b fg=black bg=white attr=1
+c fg=#FFD700 bg=black attr=1
+d fg=silver bg=black attr=0

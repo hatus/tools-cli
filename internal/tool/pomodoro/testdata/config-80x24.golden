@@ -1,0 +1,56 @@
+─────────────── ╭─────────────── Configurações ────────────────╮ ───────────────
+                │  ▸ Foco (min)         ◂━─────────────  25 ▸  │                
+                │    Pausa curta (min)  ◂━─────────────   5 ▸  │                
+                │    Pausa longa (min)  ◂━━────────────  15 ▸  │                
+                │    Focos até a longa  ◂━━━───────────   4 ▸  │                
+                │    Inicia pausas      [ ]                    │                
+                │    Inicia focos       [ ]                    │                
+                │    Alarme             ‹ bell ›               │                
+                │    Volume (%)         ◂━━━━━━━───────  50 ▸  │                
+                │    Repetições         ◂──────────────   1 ▸  │                
+                │    Som de foco        ‹ none ›               │                
+                │    Volume do foco (%) ◂━━━━━━━───────  50 ▸  │                
+                │    Notificação        [x]                    │                
+                │    Lembrete           ‹ last ›               │                
+                │    Lembrete (min)     ◂──────────────   0 ▸  │                
+                │    Escuro ao rodar    [x]                    │                
+                │    Cor do foco        ‹ red ›                │                
+                │    Cor da pausa curta ‹ teal ›               │                
+                │    Cor da pausa longa ‹ blue ›               │                
+                │    Início da semana   ‹ monday ›             │                
+                │  Duração do foco.                            │                
+                │  PgUp/Dn ±10   Home/End limite               │                
+                │  Enter salvar   Esc/q cancelar               │                
+     espaço ini ╰──────────────────────────────────────────────╯ io · q sai     
+--- estilos
+...............abbbbbbbbbbbbbbbbcccccccccccccccbbbbbbbbbbbbbbbbba...............
+dddddddddddddddabaaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeaabaddddddddddddddd
+dddddddddddddddabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaddddddddddddddd
+dddddddddddddddabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaddddddddddddddd
+dddddddddddddddabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaddddddddddddddd
+dddddddddddddddabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaddddddddddddddd
+dddddddddddddddabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaddddddddddddddd
+dddddddddddddddabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaddddddddddddddd
+dddddddddddddddabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaddddddddddddddd
+dddddddddddddddabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaddddddddddddddd
+dddddddddddddddabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaddddddddddddddd
+dddddddddddddddabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaddddddddddddddd
+dddddddddddddddabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaddddddddddddddd
+dddddddddddddddabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaddddddddddddddd
+dddddddddddddddabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaddddddddddddddd
+dddddddddddddddabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaddddddddddddddd
+dddddddddddddddabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaddddddddddddddd
+dddddddddddddddabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaddddddddddddddd
+dddddddddddddddabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaddddddddddddddd
+dddddddddddddddabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaddddddddddddddd
+dddddddddddddddabaaffffffffffffffffaaaaaaaaaaaaaaaaaaaaaaaaaaaabaddddddddddddddd
+dddddddddddddddabaacccccccafffaaaccccccccaffffffaaaaaaaaaaaaaaabaddddddddddddddd
+dddddddddddddddabaacccccaffffffaaacccccaffffffffaaaaaaaaaaaaaaabaddddddddddddddd
+ddddd..........abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba..........ddddd
+. fg=#D7AFAF bg=#D75F5F attr=0
+a fg=silver bg=black attr=0
+b fg=#8A8A8A bg=black attr=0
+c fg=#FFD700 bg=black attr=1
+d fg=white bg=#D75F5F attr=1
+e fg=black bg=#87D787 attr=1
+f fg=#808080 bg=black attr=0
