@@ -12,6 +12,7 @@ import (
 
 // TestSnapshots guarda a aparência de cada tela para pegar mudança visual sem intenção.
 func TestSnapshots(t *testing.T) {
+	snapshot.Env(t)
 	scenes := []struct {
 		name string
 		play func(*rig)
