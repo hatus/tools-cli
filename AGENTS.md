@@ -123,5 +123,9 @@ that only uses stdin and stdout never calls `Env.OnScreen`.
 `.github/workflows/release.yml` runs release-please on every push to `main`;
 merging its release PR tags and creates a draft release, and goreleaser attaches
 the binaries and publishes it. Never tag by hand nor edit `CHANGELOG.md` or
-`.release-please-manifest.json`. Archives are named `tools_<os>_<arch>.tar.gz`
-with no version, so `install.sh` can fetch `releases/latest/download/…`.
+`.release-please-manifest.json`. The bot opens that PR with `GITHUB_TOKEN`, so
+its CI run waits for someone with write access to approve it; the required
+checks must pass before the merge.
+
+Archives are named `tools_<os>_<arch>.tar.gz` with no version, so `install.sh`
+can fetch `releases/latest/download/…`.
