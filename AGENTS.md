@@ -79,12 +79,17 @@ outside the schema and those constants. A domain number gets a named constant.
 ## Commands
 
 ```bash
+go mod tidy -diff
+go build ./...
 go vet ./...
-golangci-lint run
+golangci-lint run                        # also checks gofmt
 go test -race ./...
 bash scripts/test-install.sh             # install.sh against a local release
 shellcheck install.sh scripts/*.sh
 goreleaser release --snapshot --clean    # 4 binaries in dist/
+bash scripts/check-packages.sh               # contents of the 4 packages in dist/
+bash scripts/third-party-licenses.sh         # writes THIRD_PARTY_LICENSES
+bash scripts/test-third-party-licenses.sh    # that script, including a missing license
 make gif                                 # re-record the README GIF and stills in docs/assets/ (vhs, python3)
 ```
 
@@ -109,6 +114,8 @@ already does.
 | `scripts/demo/` | README GIF and stills: `pomodoro.tape` (vhs) and `history.py` (sample history, dated from today, for the report). Dev-only, never shipped |
 | `docs/assets/` | the README GIF and PNGs, recorded by `make gif`, never edited by hand |
 | `install.sh` | release download + sha256 + install (bash 3.2, body inside `main`) |
+| `scripts/third-party-licenses.sh` | license texts of Go and of every third-party module linked on the 4 targets → `THIRD_PARTY_LICENSES` (generated, ignored by Git) |
+| `scripts/check-packages.sh` | asserts the exact file list of the 4 packages in `dist/` |
 | `docs/plans/` | design decisions |
 
 ## Adding a tool
@@ -129,3 +136,27 @@ checks must pass before the merge.
 
 Archives are named `tools_<os>_<arch>.tar.gz` with no version, so `install.sh`
 can fetch `releases/latest/download/…`.
+
+**Build.** The release checks out the tag (`tag_name` from release-please, or the
+`workflow_dispatch` input) and compiles the committed `go.mod` and `go.sum`:
+no release step runs `go mod tidy` or edits them. The only GoReleaser hook
+writes `THIRD_PARTY_LICENSES`; it fails the release when a linked module has no
+license file.
+
+**Third-party licenses.** Every package carries `THIRD_PARTY_LICENSES`.
+`install.sh` copies it to the data dir only when the package has it, because
+the script on `main` also installs older releases. Modules under
+`github.com/hatus/` are first-party and left out. A new dependency with a
+copyleft license needs the maintainer's decision: the script collects texts, it
+does not judge them.
+
+**Pinned versions.** GoReleaser `v2.20.7` (in `ci.yml` and `release.yml`, change
+both), golangci-lint `v2.15.0`, and every Action by commit SHA with its version
+in a comment (Dependabot updates both; the GoReleaser and golangci-lint
+versions are bumped by hand). `govulncheck-action` still installs the latest
+`govulncheck`.
+
+**CI.** `ci.yml` runs on pull requests (release PRs included), pushes to `main`
+and weekly. On Linux it also builds the 4 packages with
+`goreleaser release --snapshot --clean`, which publishes nothing, checks their
+contents and asserts that `go.mod` and `go.sum` did not change.
