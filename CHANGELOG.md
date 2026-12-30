@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.4](https://github.com/hatus/tools-cli/compare/v0.1.3...v0.1.4) (2026-12-30)
+
+
+### Correções
+
+* **deps:** usa o tui do go-libs ([#22](https://github.com/hatus/tools-cli/issues/22)) ([3a53ef1](https://github.com/hatus/tools-cli/commit/3a53ef13e95f100f774386797b42954eb1195b9b))
+* usa só caminho absoluto para os diretórios do XDG ([#24](https://github.com/hatus/tools-cli/issues/24)) ([bdd9591](https://github.com/hatus/tools-cli/commit/bdd95914b4722a919c7c8567893a236ca6df95e4))
+
 ## [0.1.3](https://github.com/hatus/tools-cli/compare/v0.1.2...v0.1.3) (2026-12-30)
 
 
