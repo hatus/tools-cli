@@ -1,43 +1,43 @@
-// Package input são os eventos das ferramentas: os do cli-kit, com as teclas
+// Package input são os eventos das ferramentas: os do go-libs/tui/input, com as teclas
 // padrão dele.
 package input
 
 import (
 	"github.com/gdamore/tcell/v3"
-	kit "github.com/hatus/cli-kit/input"
+	lib "github.com/hatus/go-libs/tui/input"
 )
 
 // Kind é o que a pessoa fez.
-type Kind = kit.Kind
+type Kind = lib.Kind
 
 // Event é um evento traduzido.
-type Event = kit.Event
+type Event = lib.Event
 
 // Eventos.
 const (
-	Up          = kit.Up
-	Down        = kit.Down
-	Left        = kit.Left
-	Right       = kit.Right
-	PauseToggle = kit.PauseToggle
-	Quit        = kit.Quit
-	Interrupt   = kit.Interrupt
-	Restart     = kit.Restart
-	Enter       = kit.Enter
-	Esc         = kit.Esc
-	FocusIn     = kit.FocusIn
-	FocusOut    = kit.FocusOut
-	Char        = kit.Char
-	EOF         = kit.EOF
-	Settings    = kit.Settings
-	PageUp      = kit.PageUp
-	PageDown    = kit.PageDown
-	Home        = kit.Home
-	End         = kit.End
+	Up          = lib.Up
+	Down        = lib.Down
+	Left        = lib.Left
+	Right       = lib.Right
+	PauseToggle = lib.PauseToggle
+	Quit        = lib.Quit
+	Interrupt   = lib.Interrupt
+	Restart     = lib.Restart
+	Enter       = lib.Enter
+	Esc         = lib.Esc
+	FocusIn     = lib.FocusIn
+	FocusOut    = lib.FocusOut
+	Char        = lib.Char
+	EOF         = lib.EOF
+	Settings    = lib.Settings
+	PageUp      = lib.PageUp
+	PageDown    = lib.PageDown
+	Home        = lib.Home
+	End         = lib.End
 )
 
 // Translate diz que evento é event; falso quando ele é ignorado. Um event
 // nil é o canal de eventos fechado.
 func Translate(event tcell.Event) (Event, bool) {
-	return kit.Translate(event)
+	return lib.Translate(event)
 }

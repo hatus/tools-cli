@@ -12,11 +12,12 @@ import (
 	"testing"
 	"time"
 
+	"github.com/hatus/go-libs/tui/screentest"
+
 	"github.com/gdamore/tcell/v3"
 	"github.com/gdamore/tcell/v3/vt"
 
 	"github.com/hatus/tools-cli/internal/config"
-	"github.com/hatus/tools-cli/internal/snapshot"
 	"github.com/hatus/tools-cli/internal/tool"
 )
 
@@ -250,7 +251,7 @@ func TestMenuRunsAToolAndComesBack(t *testing.T) {
 
 // A tela descarta os caracteres de controle do texto que as ferramentas desenham.
 func TestScreenDropsControlChars(t *testing.T) {
-	snapshot.Env(t)
+	screentest.Env(t)
 	screen, err := tcell.NewTerminfoScreenFromTty(vt.NewMockTerm(vt.MockOptSize{X: 80, Y: 24}), screenOptions...)
 	if err != nil {
 		t.Fatal(err)

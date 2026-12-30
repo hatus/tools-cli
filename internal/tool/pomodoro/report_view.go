@@ -6,7 +6,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/hatus/cli-kit/tui"
+	"github.com/hatus/go-libs/tui"
 
 	"github.com/hatus/tools-cli/internal/input"
 )

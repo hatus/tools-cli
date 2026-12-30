@@ -8,7 +8,7 @@ import (
 
 	"github.com/gdamore/tcell/v3"
 	"github.com/gdamore/tcell/v3/color"
-	"github.com/hatus/cli-kit/tui"
+	"github.com/hatus/go-libs/tui"
 )
 
 const (
