@@ -4,6 +4,8 @@ conf/*.yaml
 # build
 /dist/
 /tools
+# gerado pelo goreleaser (scripts/third-party-licenses.sh)
+/THIRD_PARTY_LICENSES
 # config do make dev
 /.dev/
 # handoff local entre sessões de agentes

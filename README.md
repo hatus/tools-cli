@@ -67,8 +67,9 @@ tools pomodoro 50 10
 ```
 
 O instalador baixa o último release, confere o sha256, instala em
-`~/.local/bin/tools`, cria o `pomodoro.yaml` em `~/.config/tools-cli/` e copia os
-sons para `~/.local/share/tools-cli/sounds/`.
+`~/.local/bin/tools`, cria o `pomodoro.yaml` em `~/.config/tools-cli/`, copia os
+sons para `~/.local/share/tools-cli/sounds/` e os avisos de licença de terceiros
+para `~/.local/share/tools-cli/`.
 
 > [!NOTE]
 > Coloque `~/.local/bin` no `PATH` para chamar `tools` de qualquer pasta.
@@ -87,6 +88,9 @@ Rode a mesma linha de novo. A config que você editou fica como está.
 curl -fsSL <url do install.sh> | TOOLS_CLI_VERSION=0.1.0 bash
 ```
 
+Releases antigos não trazem o `THIRD_PARTY_LICENSES`: a instalação segue igual,
+sem copiá-lo. O de uma versão instalada antes continua no lugar.
+
 </details>
 
 <details>
@@ -96,7 +100,7 @@ curl -fsSL <url do install.sh> | TOOLS_CLI_VERSION=0.1.0 bash
 rm ~/.local/bin/tools
 ```
 
-Config fica em `~/.config/tools-cli/`; sons e histórico, em
+Config fica em `~/.config/tools-cli/`; sons, histórico e avisos de licença, em
 `~/.local/share/tools-cli/`. Apague se quiser.
 
 </details>
@@ -367,6 +371,7 @@ make test                        # go test -race
 make sounds                      # regera os .wav de sounds/
 make gif                         # regrava o GIF e os prints do README (precisa de vhs e python3)
 bash scripts/test-install.sh     # testa o install.sh contra um release local
+bash scripts/test-third-party-licenses.sh   # testa os avisos de licença
 ```
 
 Fora do `make dev`, aponte `TOOLS_CLI_CONF` e `XDG_DATA_HOME` para caminhos
@@ -374,6 +379,31 @@ temporários, para não mexer na sua config nem no seu histórico, e
 `TOOLS_CLI_SOUNDS=sounds` para ouvir os sons do repositório.
 
 Convenções para agentes e contribuidores: [`AGENTS.md`](AGENTS.md).
+
+### Gates, pacotes e release
+
+A CI roda em todo PR, em todo push na `main` e uma vez por semana, no Ubuntu e
+no macOS: `go mod tidy -diff`, `go build`, `go vet`, `golangci-lint` (que também
+cobra o `gofmt`), `go test -race`, os testes dos avisos de licença e do
+instalador e, no Ubuntu, o `shellcheck` e os pacotes de teste. O `govulncheck`
+roda à parte.
+
+Para gerar e conferir os pacotes sem publicar nada:
+
+```bash
+goreleaser release --snapshot --clean   # os quatro pacotes em dist/
+bash scripts/check-packages.sh          # confere o conteúdo de cada um
+```
+
+Cada pacote traz o binário, `LICENSE`, `README.md`, `THIRD_PARTY_LICENSES`, os
+exemplos de config e os sons. O release é do
+[release-please](https://github.com/googleapis/release-please): o merge do PR de
+release cria a tag, e o GoReleaser compila essa tag, sem alterar `go.mod` nem
+`go.sum`.
+
+A CI e o release usam o GoReleaser `v2.20.7`; a CI usa o `golangci-lint`
+`v2.15.0`. As GitHub Actions estão fixadas pelo SHA do commit, com a versão no
+comentário.
 
 ### cli-kit
 
@@ -411,3 +441,7 @@ use `replace` no `go.mod`.
 ## Licença
 
 [MIT](LICENSE) © hatus
+
+O binário inclui o Go e módulos de terceiros, cada um sob a própria licença. Os
+textos vão no `THIRD_PARTY_LICENSES` de cada pacote, gerado no release por
+[`scripts/third-party-licenses.sh`](scripts/third-party-licenses.sh).
