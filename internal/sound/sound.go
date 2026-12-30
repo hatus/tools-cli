@@ -1,7 +1,7 @@
-// Package sound são os sons das ferramentas; quem toca é o cli-kit/sound.
+// Package sound são os sons das ferramentas; quem toca é o go-libs/sound.
 package sound
 
-import kit "github.com/hatus/cli-kit/sound"
+import kit "github.com/hatus/go-libs/sound"
 
 const soundFailed = "não foi possível reproduzir o som"
 

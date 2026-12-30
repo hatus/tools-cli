@@ -3,7 +3,7 @@ package sound
 import (
 	"time"
 
-	kit "github.com/hatus/cli-kit/sound"
+	kit "github.com/hatus/go-libs/sound"
 )
 
 // Effect é o nome de um som: o arquivo <Effect>.wav.
