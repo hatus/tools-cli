@@ -16,6 +16,7 @@ import (
 	"github.com/gdamore/tcell/v3/vt"
 
 	"github.com/hatus/tools-cli/internal/config"
+	"github.com/hatus/tools-cli/internal/snapshot"
 	"github.com/hatus/tools-cli/internal/tool"
 )
 
@@ -64,7 +65,7 @@ func (r *rig) withTerminal() {
 	r.terms = make(chan vt.MockTerm, 4)
 	r.app.openScreen = func() (tcell.Screen, error) {
 		term := vt.NewMockTerm(vt.MockOptSize{X: 80, Y: 24})
-		screen, err := tcell.NewTerminfoScreenFromTty(term)
+		screen, err := tcell.NewTerminfoScreenFromTty(term, screenOptions...)
 		if err != nil {
 			return nil, err
 		}
@@ -244,5 +245,22 @@ func TestMenuRunsAToolAndComesBack(t *testing.T) {
 		testRig.expect(code, 0)
 	case <-time.After(5 * time.Second):
 		t.Fatal("o menu não fechou")
+	}
+}
+
+// A tela descarta os caracteres de controle do texto que as ferramentas desenham.
+func TestScreenDropsControlChars(t *testing.T) {
+	snapshot.Env(t)
+	screen, err := tcell.NewTerminfoScreenFromTty(vt.NewMockTerm(vt.MockOptSize{X: 80, Y: 24}), screenOptions...)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := screen.Init(); err != nil {
+		t.Fatal(err)
+	}
+	defer screen.Fini()
+	screen.PutStr(0, 0, "\x1bá")
+	if got, _, _ := screen.Get(0, 0); got != "á" {
+		t.Errorf("célula = %q, esperava %q", got, "á")
 	}
 }
