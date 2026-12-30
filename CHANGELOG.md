@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/hatus/tools-cli/compare/v0.1.1...v0.1.2) (2026-12-30)
+
+
+### Correções
+
+* inclui os avisos de licença de terceiros nos pacotes ([#15](https://github.com/hatus/tools-cli/issues/15)) ([032cf07](https://github.com/hatus/tools-cli/commit/032cf07bbac9f48c70fa4ba47a18cfd827506b61))
+
 ## [0.1.1](https://github.com/hatus/tools-cli/compare/v0.1.0...v0.1.1) (2026-12-22)
 
 
