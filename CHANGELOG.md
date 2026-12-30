@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/hatus/tools-cli/compare/v0.1.2...v0.1.3) (2026-12-30)
+
+
+### Correções
+
+* sanitiza caracteres de controle na interface TUI ([#17](https://github.com/hatus/tools-cli/issues/17)) ([451a105](https://github.com/hatus/tools-cli/commit/451a1059a850be1fc7e545eb17f80a3d4ac16f1b))
+
 ## [0.1.2](https://github.com/hatus/tools-cli/compare/v0.1.1...v0.1.2) (2026-12-30)
 
 
