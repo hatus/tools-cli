@@ -2,8 +2,8 @@ package main
 
 import (
 	"github.com/gdamore/tcell/v3"
-	"github.com/hatus/cli-kit/tui"
 	"github.com/hatus/cli-kit/xdg"
+	"github.com/hatus/go-libs/tui"
 
 	"github.com/hatus/tools-cli/internal/config"
 	"github.com/hatus/tools-cli/internal/input"

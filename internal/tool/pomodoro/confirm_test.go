@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hatus/cli-kit/canvas"
-	"github.com/hatus/cli-kit/screentest"
+	"github.com/hatus/go-libs/tui/canvas"
+	"github.com/hatus/go-libs/tui/screentest"
 )
 
 func TestConfirmBox(t *testing.T) {
