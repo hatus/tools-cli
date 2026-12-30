@@ -5,8 +5,8 @@ package config
 import (
 	"os"
 
-	"github.com/hatus/cli-kit/xdg"
 	lib "github.com/hatus/go-libs/config"
+	"github.com/hatus/go-libs/config/xdg"
 )
 
 // Kind, Field e Values são os do go-libs.
@@ -23,12 +23,14 @@ const (
 	Bool   = lib.Bool
 )
 
-// Dir é o diretório da config: TOOLS_CLI_CONF, senão o XDG.
+// Dir é o diretório da config: TOOLS_CLI_CONF, senão o XDG. Sem caminho absoluto
+// para o XDG, é vazio: nada é lido nem gravado.
 func Dir() string {
 	if dir := os.Getenv("TOOLS_CLI_CONF"); dir != "" {
 		return dir
 	}
-	return xdg.ConfigDir("tools-cli")
+	dir, _ := xdg.ConfigDir("tools-cli") // com erro, dir é vazio
+	return dir
 }
 
 // Load lê <tool>.yaml de dir sobre os padrões de schema. dir ou tool vazio não

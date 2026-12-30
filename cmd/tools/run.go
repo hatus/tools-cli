@@ -2,7 +2,7 @@ package main
 
 import (
 	"github.com/gdamore/tcell/v3"
-	"github.com/hatus/cli-kit/xdg"
+	"github.com/hatus/go-libs/config/xdg"
 	"github.com/hatus/go-libs/tui"
 
 	"github.com/hatus/tools-cli/internal/config"
@@ -16,10 +16,11 @@ func (a *app) runTool(selected tool.Tool, args []string) int {
 	cfg, warnings := config.Load(config.Dir(), selected.Name, selected.Schema)
 	a.warnings = append(a.warnings, warnings...)
 	defer a.flushWarnings()
+	dataDir, _ := xdg.DataDir("tools-cli") // com erro, vazio: nada é gravado
 	return selected.Run(a.ctx, tool.Env{
 		Stdin: a.stdin, Stdout: a, Stderr: a.stderr,
 		Config: cfg, Warn: a.warn, SoundDir: sound.Dir(), OnScreen: a.onScreen,
-		DataDir: xdg.DataDir("tools-cli"),
+		DataDir: dataDir,
 		SaveConfig: func(changes config.Values) error {
 			return config.Save(config.Dir(), selected.Name, selected.Schema, changes)
 		},
