@@ -1,5 +1,9 @@
 # Plano: tools-cli v1 com pomodoro
 
+> Documento histórico (nota de 2027-01-02): registra como a v1 foi planejada. A
+> cópia de pacotes entre repositórios que ele descreve não vale mais: o código
+> compartilhado vem dos módulos do `go-libs`. A arquitetura atual está no `AGENTS.md`.
+
 Projeto/raiz: `tools-cli`, em `~/Repositories/tools-cli`. Os caminhos deste plano são relativos a essa raiz, salvo os que começam por `games-cli:`, relativos a `~/Repositories/games-cli`.
 
 Base conhecida: repositório novo. No início da implementação, o repositório já existia com 2 commits (`README.md` e este documento), sem `go.mod`. A base da cópia é o `games-cli` em `origin/main`, revisão `cfaa209` (v0.5.0). O clone local pode estar em `989579b`, um commit atrás; a diferença é só `CHANGELOG.md` e `.release-please-manifest.json`, então serve igualmente para a cópia.
